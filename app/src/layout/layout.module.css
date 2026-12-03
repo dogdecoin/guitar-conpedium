@@ -1,0 +1,94 @@
+/* Buchlayout (DESIGN_SYSTEM 3.2, 3.3) */
+.book {
+  display: grid;
+  grid-template-columns: var(--toc-width) minmax(0, 1fr) var(--aside-width);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'head head head' 'toc main aside';
+  min-height: 100vh;
+}
+.noAside { grid-template-columns: var(--toc-width) minmax(0, 1fr); grid-template-areas: 'head head' 'toc main'; }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: var(--space-3); top: var(--space-2); z-index: 10; background: var(--paper); padding: var(--space-2); }
+
+.head {
+  grid-area: head;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper-aged); border-bottom: 1px solid var(--rule);
+  font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.06em; color: var(--ink-2);
+  position: sticky; top: 0; z-index: 5;
+}
+.brand { color: var(--ink); text-decoration: none; font-size: 15px; letter-spacing: 0.08em; white-space: nowrap; }
+.running { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.running a { color: inherit; text-decoration: none; }
+.running a:hover { text-decoration: underline; }
+.headButton {
+  background: none; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; color: var(--ink-2);
+  font: var(--type-ui-small); padding: var(--space-1) var(--space-2); min-height: 32px;
+}
+.headButton:hover { border-color: var(--rule-strong); }
+.menuButton { display: none; }
+
+.toc {
+  grid-area: toc;
+  background: var(--paper-aged); border-right: 1px solid var(--rule);
+  padding: var(--space-4) var(--space-3) var(--space-5);
+  position: sticky; top: 41px; height: calc(100vh - 41px); overflow-y: auto;
+  font: var(--type-ui);
+}
+.tocTitle { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.08em; color: var(--ink-2); margin: 0 0 var(--space-2); }
+.tocList { list-style: none; margin: 0 0 var(--space-4); padding: 0; }
+.tocList li { margin: 0; max-width: none; }
+.tocLink {
+  display: block; padding: var(--space-1) var(--space-2); color: var(--ink); text-decoration: none;
+  border-left: 2px solid transparent; font: var(--type-body-small);
+}
+.tocLink:hover { background: var(--paper); }
+.tocLink[aria-current='page'] { border-left-color: var(--green); font-weight: 600; }
+.tocDisc { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); }
+.tocRoman { color: var(--brown); font-variant-numeric: lining-nums; }
+.tocRule { border: 0; border-top: 1px solid var(--rule); margin: var(--space-3) 0; }
+
+.main { grid-area: main; padding: var(--space-4) var(--space-5) var(--space-6); min-width: 0; }
+
+.aside {
+  grid-area: aside; padding: var(--space-4) var(--space-3);
+  border-left: 1px solid var(--rule); font: var(--type-body-small);
+}
+
+.scrim { display: none; }
+
+@media (max-width: 1279px) {
+  .book { grid-template-columns: var(--toc-width) minmax(0, 1fr); grid-template-areas: 'head head' 'toc main' 'toc aside'; grid-template-rows: auto 1fr auto; }
+  .aside { border-left: 0; border-top: 1px solid var(--rule); padding: var(--space-4) var(--space-5); }
+}
+
+@media (max-width: 1023px) {
+  .book, .noAside { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'main' 'aside'; grid-template-rows: auto 1fr auto; }
+  .menuButton { display: inline-block; }
+  .toc {
+    position: fixed; top: 0; left: 0; bottom: 0; height: 100vh; width: min(var(--toc-width), 86vw); z-index: 20;
+    transform: translateX(-100%); transition: transform var(--duration) var(--easing); visibility: hidden;
+  }
+  .tocOpen { transform: none; visibility: visible; }
+  .scrimOpen { display: block; position: fixed; inset: 0; background: var(--scrim); z-index: 15; border: 0; }
+  .main { padding: var(--space-4) var(--space-4) var(--space-5); }
+  .aside { padding: var(--space-4); }
+  .head { padding: var(--space-2) var(--space-3); }
+}
+
+@media (max-width: 767px) {
+  .main { padding: var(--space-3) 16px var(--space-5); }
+  .aside { padding: var(--space-3) 16px; }
+  .running { display: none; }
+  .headButtonPrefix { display: none; }
+  .brand { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .head { gap: var(--space-1); padding-left: var(--space-3); padding-right: var(--space-3); }
+}
+a.headButton { display: inline-flex; align-items: center; gap: 0.3em; text-decoration: none; }
+.tocSub { list-style: none; padding: 0 0 0 1.6em; margin: 2px 0 4px; }
+.tocModule, .tocLesson { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 4px; font: var(--type-body-small); }
+.tocLesson { grid-template-columns: 3.4em minmax(0, 1fr); }
+.tocNum { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+.tocSub .tocSub { padding-left: 0.4em; }

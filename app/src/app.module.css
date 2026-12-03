@@ -1,0 +1,2 @@
+.gate { max-width: calc(var(--measure) + 64px); margin: 0 auto; padding: var(--space-6) 16px; }
+.gateText { font-style: italic; color: var(--ink-2); text-align: center; }

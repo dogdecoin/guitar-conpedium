@@ -1,0 +1,45 @@
+.lead { font-style: italic; color: var(--ink-2); max-width: var(--measure); }
+.notes { list-style: none; padding: 0; margin: var(--space-3) 0; max-width: var(--measure); }
+.note { border-top: 1px solid var(--rule); padding: var(--space-3) 0; }
+.noteBody { white-space: pre-wrap; margin: 0 0 var(--space-2); }
+.noteMeta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; font: var(--type-ui-small); color: var(--ink-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-3) 0; }
+.facts { margin: 0; max-width: var(--measure); }
+.facts div { display: flex; gap: var(--space-3); border-bottom: 1px solid var(--rule); padding: var(--space-1) 0; }
+.facts dt { flex: 0 0 13em; color: var(--ink-2); font: var(--type-body-small); }
+.facts dd { margin: 0; font: var(--type-body-small); font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+
+.discipline { margin-top: var(--space-5); }
+.disciplineTitle { font: var(--type-h2); font-weight: 500; scroll-margin-top: 60px; }
+.roman { color: var(--brown); margin-right: var(--space-2); font-variant-numeric: lining-nums; }
+.module { margin-top: var(--space-4); }
+.moduleTitle { font: var(--type-h3); font-weight: 600; }
+.moduleEn { font-style: italic; font-weight: 400; color: var(--ink-2); }
+.lessons { list-style: none; padding: 0; margin: var(--space-2) 0 0; max-width: var(--figure-max); }
+.lesson { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: var(--space-2); padding: 2px 0; font: var(--type-body-small); border-bottom: 1px dotted var(--rule); max-width: none; }
+.lessonNo { color: var(--brown); font-variant-numeric: lining-nums tabular-nums; }
+.lessonMeta { color: var(--ink-3); font: var(--type-ui-small); white-space: nowrap; align-self: center; }
+@media (max-width: 767px) {
+  .lesson { grid-template-columns: 3.6em minmax(0, 1fr); }
+  .lessonMeta { grid-column: 2; white-space: normal; }
+  .facts div { flex-direction: column; gap: 0; }
+  .facts dt { flex: none; }
+}
+.recent { list-style: none; padding: 0; max-width: var(--measure); }
+.recent li { padding: 2px 0; border-bottom: 1px solid var(--rule); }
+
+/* Tagesplan (DESIGN_SYSTEM 5.4) */
+.plan { max-width: var(--measure); padding-left: 1.4em; margin: 0; }
+.plan > li { margin: 0 0 var(--space-2); }
+.planHead { display: flex; justify-content: space-between; gap: var(--space-2); font-weight: 600; }
+.planMin { font-weight: 400; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.planWhat { display: block; }
+.planWhy { display: block; color: var(--ink-2); font: var(--type-body-small); font-style: italic; }
+.primaryLink {
+  display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 var(--space-3);
+  font: var(--type-ui); font-weight: 600; background: var(--green); color: var(--on-green); border-radius: var(--radius); text-decoration: none;
+}
+.primaryLink:hover { filter: brightness(0.92); }
+
+.recommend { max-width: var(--measure); padding-left: 1.2em; }
+.recommend li { margin-bottom: var(--space-2); }

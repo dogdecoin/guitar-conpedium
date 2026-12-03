@@ -1,0 +1,48 @@
+name: GitHub Pages
+
+# Baut die App für https://<konto>.github.io/guitar-compendium/ und veröffentlicht sie.
+# Die Lerndaten bleiben im Browser; Pages liefert nur die Programmdateien aus (Architektur 14).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build für Unterordner
+        run: npm run build
+        env:
+          COMPENDIUM_BASE: /${{ github.event.repository.name }}/
+      - name: Direktlinks (z. B. /lektion/M10.L08) auf die App leiten
+        run: cp app/dist/index.html app/dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

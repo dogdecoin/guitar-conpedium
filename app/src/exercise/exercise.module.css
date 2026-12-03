@@ -1,0 +1,61 @@
+/* Übung und Rückmeldung (DESIGN_SYSTEM 5.3). Ruhig, ohne Farbe als einziges Signal. */
+.exercise { max-width: var(--figure-max); margin: var(--space-3) 0 var(--space-5); }
+.head { display: flex; justify-content: space-between; gap: var(--space-3); font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.06em; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: var(--space-2); }
+.counter { font-variant-numeric: lining-nums tabular-nums; color: var(--ink-2); }
+.heading { color: var(--brown); }
+.question { font: var(--type-body); font-size: 1.15em; margin: var(--space-3) 0; max-width: var(--measure); }
+.detail { max-width: var(--measure); margin: 0 0 var(--space-3); padding-left: 1.2em; }
+.detail li { margin: var(--space-1) 0; }
+.diagram { max-width: 220px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-2) 0; }
+.answer { margin: var(--space-3) 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); max-width: var(--measure); }
+.answer form, .answer > div { width: 100%; }
+.hint { font: var(--type-body-small); color: var(--ink-2); font-style: italic; margin: 0; }
+
+.choices { list-style: none; padding: 0; margin: var(--space-3) 0; max-width: var(--measure); display: grid; gap: var(--space-1); }
+.choice {
+  width: 100%; display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; text-align: left;
+  min-height: var(--control-height); padding: var(--space-1) var(--space-2);
+  font: var(--type-body); color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer;
+}
+.choice:hover { border-color: var(--ink-2); background: var(--paper-cream); }
+.choice:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.choiceKey { color: var(--ink-2); font-style: italic; }
+.kbd { font: var(--type-ui-small); color: var(--ink-3); border: 1px solid var(--rule); border-radius: 3px; padding: 0 0.4em; }
+@media (hover: none) { .kbd { display: none; } }
+
+.sequence { font: var(--type-body); min-height: 1.6em; margin: 0; }
+
+.tapPad {
+  width: 100%; min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  font: var(--type-ui); color: var(--ink); background: var(--paper-cream); border: 1px dashed var(--rule-strong); border-radius: var(--radius);
+  cursor: pointer; touch-action: manipulation; user-select: none;
+}
+.tapPad:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.beatDot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--ink-2); }
+.beatDot[data-on='true'] { background: var(--ink-2); }
+
+.rubric { border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-2) var(--space-3); margin: 0; width: 100%; }
+.rubric legend { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.05em; color: var(--ink-2); padding: 0 var(--space-1); }
+.criterion { display: flex; gap: var(--space-2); align-items: baseline; margin: var(--space-1) 0; font: var(--type-body); }
+
+.feedback { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--rule-strong); max-width: var(--measure); }
+.feedback[data-result='correct'] { border-left-color: var(--green); }
+.feedback[data-result='wrong'] { border-left-color: var(--oxblood); }
+.verdict { margin: 0 0 var(--space-1); }
+.mark { font-weight: 700; }
+.feedback[data-result='correct'] .mark { color: var(--green); }
+.feedback[data-result='wrong'] .mark { color: var(--oxblood); }
+.explanation { margin: 0 0 var(--space-2); color: var(--ink-2); }
+.recognition { margin: var(--space-2) 0; padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+.recognition p { margin: 0; }
+.next { margin-top: var(--space-2); }
+
+.devFig { margin: var(--space-2) 0; }
+.dev { width: 100%; max-width: 480px; height: auto; color: var(--ink); }
+.devAxis { stroke: var(--rule-strong); stroke-width: 1; }
+.devStem { stroke: var(--ink-3); stroke-width: 1; }
+.devDot { fill: var(--ink); }
+.devMiss { fill: var(--oxblood); font: 14px var(--font-ui); text-anchor: middle; }
+.devLabel { fill: var(--ink-3); font: 10px var(--font-ui); }

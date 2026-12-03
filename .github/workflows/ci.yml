@@ -1,0 +1,40 @@
+name: Prüfung
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typen
+        run: npm run typecheck
+      - name: Schichtenregel
+        run: npm run lint
+      - name: Musiktheorie, Datenbank, Abfragen
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Browser installieren
+        run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: app
+      - name: Ende-zu-Ende (Chromium, Firefox, WebKit)
+        run: npx playwright test
+        working-directory: app
+        env:
+          CI: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-bericht
+          path: app/playwright-report
+          retention-days: 7

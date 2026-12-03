@@ -1,0 +1,12 @@
+.loading { color: var(--ink-3); font: var(--type-ui); }
+.error { color: var(--oxblood); font: var(--type-ui-small); }
+.row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.notes { list-style: none; padding: 0; margin: 0 0 var(--space-3); }
+.note { border-top: 1px solid var(--rule); padding: var(--space-2) 0; }
+.noteBody { font-family: var(--font-text); font-style: italic; white-space: pre-wrap; margin: 0 0 var(--space-1); }
+.noteMeta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; font: var(--type-ui-small); color: var(--ink-3); }
+.objectives { list-style: none; padding: 0; margin: var(--space-2) 0; max-width: var(--measure); }
+.objective { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: var(--space-2); padding: var(--space-1) 0; border-bottom: 1px solid var(--rule); }
+.objType { font: var(--type-ui-small); font-weight: 600; color: var(--brown); text-align: center; border: 1px solid var(--rule-strong); border-radius: var(--radius); height: 1.6em; line-height: 1.5em; margin-top: 0.2em; }
+.objMeta { font: var(--type-ui-small); color: var(--ink-3); }
+.objMeta code { font-size: 0.95em; }

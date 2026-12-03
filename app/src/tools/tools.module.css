@@ -1,0 +1,50 @@
+/* Werkzeuge der ersten Stunde: ruhige Bedienleisten im Stil des Buchs (DESIGN_SYSTEM 5, 6). */
+.panel { max-width: var(--measure); margin: var(--space-3) 0; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; margin: var(--space-3) 0; }
+.control { display: flex; flex-direction: column; gap: var(--space-1); font: var(--type-ui); min-width: 0; max-width: 100%; }
+.control > select, .control > input { max-width: 100%; min-width: 0; }
+.controlLabel { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.06em; color: var(--ink-2); }
+.select, .number {
+  font: var(--type-ui); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule-strong);
+  padding: var(--space-1) var(--space-1); min-height: 36px;
+}
+.number { width: 5.5em; }
+.select:focus-visible, .number:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.check { display: flex; gap: var(--space-2); align-items: center; font: var(--type-ui); min-height: 36px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-2) 0; }
+.tempo { font: var(--type-display, var(--type-h1)); font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.tempoUnit { font: var(--type-ui-small); color: var(--ink-3); margin-left: var(--space-1); }
+.range { width: min(100%, 420px); accent-color: var(--green); }
+.beats { display: flex; gap: var(--space-2); margin: var(--space-3) 0; min-height: 22px; }
+.beat { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--ink-2); }
+.beat[data-first='true'] { border-width: 2px; }
+.beat[data-on='true'] { background: var(--ink); }
+.beat[data-silent='true'] { border-style: dashed; background: transparent; }
+.info { font: var(--type-body); max-width: var(--measure); margin: var(--space-2) 0; }
+.result { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--green); max-width: var(--measure); }
+.result[data-tone='warn'] { border-left-color: var(--oxblood); }
+.strings { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); max-width: var(--measure); }
+.stringButton {
+  width: 100%; min-height: 64px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  padding: var(--space-2); font: var(--type-ui); color: var(--ink); background: var(--paper-cream); border: 1px solid var(--rule);
+  border-radius: var(--radius); cursor: pointer; text-align: left;
+}
+.stringButton[aria-pressed='true'] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.stringButton:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.stringName { font: var(--type-h3, var(--type-ui)); }
+.stringMeta { font: var(--type-ui-small); color: var(--ink-3); }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); list-style: none; padding: 0; max-width: calc(var(--measure) * 1.3); }
+.card { border-top: 1px solid var(--rule-strong); padding-top: var(--space-2); }
+.card h2 { font: var(--type-h3, var(--type-ui)); margin: 0 0 var(--space-1); }
+.card p { margin: 0; color: var(--ink-2); }
+
+.progression { list-style: none; padding: 0; margin: var(--space-3) 0; display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: calc(var(--measure) * 1.3); }
+.chordCard { display: flex; flex-direction: column; gap: 2px; min-width: 96px; }
+.chordMain {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: var(--space-2); min-height: 72px; width: 100%;
+  font: var(--type-ui); color: var(--ink); background: var(--paper-cream); border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; text-align: left;
+}
+.chordCard[aria-current='true'] .chordMain { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.chordMain:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.chordSym { font: var(--type-h3, var(--type-ui)); font-size: 1.25rem; }
+.chordRoman { font: var(--type-ui-small); color: var(--ink-2); }

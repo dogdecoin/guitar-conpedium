@@ -1,0 +1,57 @@
+/* Grundtypografie (DESIGN_SYSTEM 1.3) */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--type-body);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-weight: 500; margin: 0; color: var(--ink); text-wrap: balance; }
+h1 { font: var(--type-h1); font-weight: 500; }
+h2 { font: var(--type-h2); font-weight: 500; margin-top: var(--space-5); }
+h3 { font: var(--type-h3); font-weight: 600; margin-top: var(--space-4); }
+
+p { margin: 0 0 var(--space-3); hyphens: auto; }
+p, li { max-width: var(--measure); }
+
+a { color: var(--brown); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; border-radius: var(--radius); }
+
+em, i { font-style: italic; }
+strong, b { font-weight: 600; }
+
+small { font: var(--type-body-small); }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: var(--space-4) 0; }
+
+table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection { background: var(--wash-gold); color: var(--ink); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.nums-lining { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Tabellen aus Lehrtexten (Markdown): nur waagerechte Haarlinien, Kopf in Kapitälchen (DESIGN_SYSTEM 5.1). */
+.md-table { overflow-x: auto; margin: var(--space-3) 0; }
+.md-table table { border-collapse: collapse; font: var(--type-body-small); font-variant-numeric: lining-nums; min-width: 100%; }
+.md-table thead th { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.04em; color: var(--ink-2); text-align: left; border-bottom: 1px solid var(--rule-strong); border-top: 1px solid var(--rule-strong); }
+.md-table th, .md-table td { padding: 4px 12px 4px 0; vertical-align: top; }
+.md-table tbody tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
+input[type="file"] { max-width: 100%; font: var(--type-ui-small); }

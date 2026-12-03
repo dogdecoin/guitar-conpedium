@@ -1,0 +1,13 @@
+{
+  "name": "guitar-compendium-db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Datenbank, Migrationen, Seed-Daten und Musiktheorie-Kern für THE GUITAR COMPENDIUM",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build:content": "node --no-warnings src/seed/build-content-db.ts out/content.sqlite && node --no-warnings src/seed/dump-seed-sql.ts out/content.sqlite seed/content_seed.sql",
+    "migrate:user": "node --no-warnings src/seed/migrate-user-db.ts out/user.sqlite",
+    "test": "vitest run --root .. db/tests"
+  }
+}

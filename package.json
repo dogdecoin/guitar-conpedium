@@ -1,0 +1,30 @@
+{
+  "name": "guitar-compendium",
+  "version": "0.1.0",
+  "private": true,
+  "description": "THE GUITAR COMPENDIUM – private Lernumgebung für Gitarre, Musiktheorie, Gehörbildung und Komposition",
+  "type": "module",
+  "workspaces": [
+    "db",
+    "app"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build:content": "npm run build:content -w db",
+    "dev": "npm run dev -w app",
+    "build": "npm run build -w app",
+    "preview": "npm run preview -w app",
+    "typecheck": "tsc -p db && tsc -p app",
+    "lint": "node --no-warnings scripts/check-layers.ts",
+    "test": "vitest run",
+    "e2e": "npm run e2e -w app",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

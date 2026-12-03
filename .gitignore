@@ -1,0 +1,9 @@
+node_modules/
+dist/
+db/out/
+app/public/content.sqlite
+app/public/content-manifest.json
+test-results/
+playwright-report/
+*.local
+.DS_Store

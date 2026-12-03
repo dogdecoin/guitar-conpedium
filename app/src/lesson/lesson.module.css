@@ -1,0 +1,25 @@
+/* Lehrtext (DESIGN_SYSTEM 5.1). */
+.block { margin-top: var(--space-5); }
+.text > :where(p, ul, ol, blockquote, h3, h4, h5, h6) { max-width: var(--measure); }
+.text :global(.md-table) { max-width: var(--figure-max); }
+.text :global(.md-table) td:not(:first-child) { white-space: nowrap; }
+
+.k_definition .text { border-left: 2px solid var(--gold); padding-left: var(--space-3); }
+.mistakes { border-left: 2px solid var(--oxblood); padding-left: var(--space-3); }
+.mistakes li { margin-bottom: var(--space-2); }
+
+.retrieval { margin-top: var(--space-4); background: var(--paper-cream); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: var(--space-3) var(--space-4); max-width: var(--measure); }
+.retrieval > :first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.aside { font: var(--type-body-small); color: var(--ink-2); margin: var(--space-4) 0; max-width: var(--measure); padding-left: var(--space-3); border-left: 1px solid var(--rule); }
+.asideLabel { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.06em; }
+
+.panel { background: var(--paper-cream); border: 1px solid var(--rule); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; max-width: var(--measure); }
+.panelHead { font: var(--type-label); font-variant: all-small-caps; letter-spacing: 0.06em; color: var(--ink-2); margin-bottom: var(--space-2); }
+.panel p { margin: 0 0 var(--space-2); }
+.panelNote { font: var(--type-body-small); color: var(--ink-2); }
+
+.solution { margin: var(--space-3) 0; max-width: var(--measure); }
+.solution summary { cursor: pointer; font: var(--type-ui); color: var(--green); }
+.solution[open] summary { margin-bottom: var(--space-2); }
+.solution > div { border-left: 1px solid var(--rule); padding-left: var(--space-3); }

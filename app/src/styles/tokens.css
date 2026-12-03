@@ -1,0 +1,89 @@
+/* Design-Tokens (DESIGN_SYSTEM 10.1). Komponenten verwenden nur diese Variablen. */
+:root {
+  /* Farbe – Tagesmodus (Kontraste in DESIGN_SYSTEM 2.1) */
+  --paper: #F7F2E7;
+  --paper-aged: #EFE6D2;
+  --paper-cream: #FBF8F1;
+  --ink: #2B2925;
+  --ink-2: #5A544A;
+  --ink-3: #6B6457;
+  --brown: #5C3B24;
+  --green: #3F5A45;
+  --on-green: #FBF8F1;
+  --oxblood: #8B3A2E;
+  --gold: #A88A4E;
+  --gold-ink: #7D6431;
+  --wash-gold: #E9DDBF;
+  --rule: #D9CCB0;
+  --rule-strong: #B8A57E;
+  --scrim: rgba(43, 41, 37, 0.35);
+
+  /* Schrift */
+  --font-text: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --font-ui: 'Source Sans 3', system-ui, sans-serif;
+  --font-music-text: 'Bravura Text', var(--font-text);
+
+  --type-display: 44px / 52px var(--font-text);
+  --type-h1: 34px / 42px var(--font-text);
+  --type-h2: 27px / 34px var(--font-text);
+  --type-h3: 22px / 30px var(--font-text);
+  --type-label: 13px / 18px var(--font-text);
+  --type-body: 19px / 30px var(--font-text);
+  --type-body-small: 16px / 24px var(--font-text);
+  --type-ui: 15px / 22px var(--font-ui);
+  --type-ui-small: 13px / 18px var(--font-ui);
+
+  /* Raum */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 15px;
+  --space-4: 30px;
+  --space-5: 60px;
+  --space-6: 90px;
+  --measure: 66ch;
+  --figure-max: 880px;
+  --radius: 2px;
+  --toc-width: 280px;
+  --aside-width: 300px;
+  --control-height: 40px;
+
+  /* Bewegung */
+  --duration: 150ms;
+  --easing: ease-out;
+
+  color-scheme: light;
+}
+
+/* Abendmodus (DESIGN_SYSTEM 2.2): automatisch nach Systemeinstellung oder manuell */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='tag']) {
+    --paper: #1F1C18; --paper-aged: #2A2621; --paper-cream: #26221D;
+    --ink: #E8E0CF; --ink-2: #B9AF9C; --ink-3: #A39985;
+    --brown: #D2B48C; --green: #8FAE93; --on-green: #1F1C18; --oxblood: #D98A7C;
+    --gold: #C9AE74; --gold-ink: #C9AE74; --wash-gold: #3A3326;
+    --rule: #3D372F; --rule-strong: #5C5446; --scrim: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='abend'] {
+  --paper: #1F1C18; --paper-aged: #2A2621; --paper-cream: #26221D;
+  --ink: #E8E0CF; --ink-2: #B9AF9C; --ink-3: #A39985;
+  --brown: #D2B48C; --green: #8FAE93; --on-green: #1F1C18; --oxblood: #D98A7C;
+  --gold: #C9AE74; --gold-ink: #C9AE74; --wash-gold: #3A3326;
+  --rule: #3D372F; --rule-strong: #5C5446; --scrim: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --type-display: 34px / 42px var(--font-text);
+    --type-h1: 28px / 36px var(--font-text);
+    --type-h2: 23px / 30px var(--font-text);
+    --type-h3: 20px / 28px var(--font-text);
+    --type-body: 18px / 28px var(--font-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
